@@ -9,6 +9,8 @@
 #property version   "1.00"
 #property description "Candle-close countdown for intraday timeframes."
 #property indicator_chart_window
+#property indicator_buffers 0
+#property indicator_plots   0
 
 //--- stable object name (part of the documented behavior)
 #define CC_LABEL_NAME "CC_Countdown_Label"
