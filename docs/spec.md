@@ -81,6 +81,9 @@ The implementer produces two files at the repository root:
 ### FR-4 — Update model
 
 - Update inside `OnCalculate` on every call (i.e., every incoming tick / bar update).
+- The remaining time is evaluated on every tick, but the label object and its formatter are only
+  written when the displayed value can change: once per second below one hour, once per minute at
+  one hour and above (the text shows only whole minutes there).
 - No `EventSetTimer`, no `OnTick`, no `OnTimer`, no chart-event handlers.
 - If no ticks arrive, leave the displayed text unchanged. This is the intended pause during session
   breaks, weekends, and holidays.
@@ -235,7 +238,11 @@ Reference cases:
   `ANCHOR_RIGHT_UPPER` + `CORNER_RIGHT_UPPER` gives the fixed-right-edge behavior without manual
   width calculations.
 - Guard object creation with `ObjectFind()`; reuse or recreate as needed.
-- Only call `ObjectSetString(..., OBJPROP_TEXT, ...)` when the formatted text actually changes.
+- `OnCalculate` runs on every tick but skips the label write unless the displayed value changed.
+  A `DisplayBucket()` helper maps `remaining` to the text granularity (seconds below one hour,
+  minutes at one hour and above), and the last written bucket is cached so `FormatRemaining()` and
+  `ObjectSetString(..., OBJPROP_TEXT, ...)` only run on an actual change. A freshly created object
+  resets the cache so it always receives text immediately.
 - Keep formatting logic in a pure helper (integer in, string out) so it is deterministic and easy to
   extend in a later stage.
 - No `ChartRedraw()` on every tick; the terminal redraws on quote arrival. Call it after

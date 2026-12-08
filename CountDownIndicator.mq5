@@ -17,6 +17,9 @@
 //--- monospaced font so digit widths do not jitter
 #define CC_FONT_NAME  "Consolas"
 
+//--- last display bucket written to the label; -1 forces the next update
+int g_lastBucket = -1;
+
 //--- font size choices; the numeric values are point sizes
 enum ENUM_CC_FONT_SIZE
   {
@@ -76,6 +79,18 @@ string FormatRemaining(const int remaining)
       return StringFormat("%dm %02ds", remaining / 60, remaining % 60);
 
    return StringFormat("%dh %02dm", remaining / 3600, (remaining % 3600) / 60);
+  }
+
+//+------------------------------------------------------------------+
+//| Map remaining seconds to the granularity of the label text.      |
+//| Above one hour only whole minutes are shown, so the text can     |
+//| change at most once per minute; otherwise it changes per second. |
+//+------------------------------------------------------------------+
+int DisplayBucket(const int remaining)
+  {
+   //--- offset the minute buckets so they cannot collide with the
+   //--- second-valued buckets used below one hour (0..3599)
+   return (remaining >= 3600) ? 3600 + remaining / 60 : remaining;
   }
 
 //+------------------------------------------------------------------+
@@ -147,6 +162,8 @@ void SetLabelText(const string text)
 //+------------------------------------------------------------------+
 int OnInit()
   {
+   g_lastBucket = -1;
+
    if(!IsIntraday())
      {
       DeleteLabel();
@@ -167,6 +184,7 @@ int OnInit()
    //--- template change, or input change
    ApplyLabelProperties();
    SetLabelText(FormatRemaining(remaining));
+   g_lastBucket = DisplayBucket(remaining);
    ChartRedraw();
 
    return INIT_SUCCEEDED;
@@ -203,10 +221,17 @@ int OnCalculate(const int rates_total,
       if(!ObjectCreate(0, CC_LABEL_NAME, OBJ_LABEL, 0, 0, 0))
          return rates_total;
       ApplyLabelProperties();
+      g_lastBucket = -1;
       created = true;
      }
 
-   SetLabelText(FormatRemaining(remaining));
+   //--- only write the label when the displayed value can change
+   int bucket = DisplayBucket(remaining);
+   if(bucket != g_lastBucket)
+     {
+      SetLabelText(FormatRemaining(remaining));
+      g_lastBucket = bucket;
+     }
 
    //--- the terminal redraws on quote arrival, so only redraw after
    //--- creation/property changes

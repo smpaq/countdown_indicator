@@ -55,9 +55,10 @@ indicator has no plots.
 
 ### Behavior and caveats
 
-- **Tick-driven, no timer.** The text is recomputed on every tick and on candle rollover. If no
-  ticks arrive (session break, weekend, holiday), the label keeps its last value, which may be
-  greater than zero. It resumes automatically when ticks return.
+- **Tick-driven, no timer.** The remaining time is evaluated on every tick and on candle rollover,
+  but the label is only written when the visible value changes (per second, or per minute above one
+  hour). If no ticks arrive (session break, weekend, holiday), the label keeps its last value, which
+  may be greater than zero. It resumes automatically when ticks return.
 - **D1/W1/MN1 and higher:** no label is created; any existing label is removed. Switching back to
   an intraday timeframe recreates it.
 - **Fixed-period target.** The target is simply the current bar's open time plus the chart period.
