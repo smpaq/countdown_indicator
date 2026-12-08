@@ -6,7 +6,7 @@
 //| single right-aligned label in the top-right corner of the chart. |
 //| Intentionally shows nothing on D1/W1/MN1 and higher timeframes.  |
 //+------------------------------------------------------------------+
-#property version   "1.00"
+#property version   "1.01"
 #property description "Candle-close countdown for intraday timeframes."
 #property indicator_chart_window
 #property indicator_buffers 0
@@ -26,9 +26,31 @@ enum ENUM_CC_FONT_SIZE
    XL     = 18    // XL
   };
 
+//--- text color choices; a plain enum renders as a drop-down list in the
+//--- Inputs tab, so it stays editable everywhere (a native color input
+//--- opens a palette dialog that is unavailable on some setups)
+enum ENUM_CC_TEXT_COLOR
+  {
+   CC_Black      = clrBlack,      // Black
+   CC_White      = clrWhite,      // White
+   CC_Silver     = clrSilver,     // Silver
+   CC_Gray       = clrGray,       // Gray
+   CC_DarkGray   = clrDarkGray,   // Dark Gray
+   CC_Red        = clrRed,        // Red
+   CC_Green      = clrGreen,      // Green
+   CC_Blue       = clrBlue,       // Blue
+   CC_Orange     = clrOrange,     // Orange
+   CC_Yellow     = clrYellow,     // Yellow
+   CC_Maroon     = clrMaroon,     // Maroon
+   CC_Navy       = clrNavy,       // Navy
+   CC_Teal       = clrTeal,       // Teal
+   CC_Purple     = clrPurple,     // Purple
+   CC_Magenta    = clrMagenta     // Magenta
+  };
+
 //--- the only two inputs
-input ENUM_CC_FONT_SIZE InpFontSize  = Medium;      // Font size
-input color             InpTextColor = clrSilver;   // Text color
+input ENUM_CC_FONT_SIZE  InpFontSize  = Medium;     // Font size
+input ENUM_CC_TEXT_COLOR InpTextColor = CC_Black;   // Text color
 
 //+------------------------------------------------------------------+
 //| Intraday timeframes are strictly shorter than one day.           |
@@ -94,7 +116,7 @@ void ApplyLabelProperties()
    ObjectSetInteger(0, CC_LABEL_NAME, OBJPROP_SELECTED,   false);
    ObjectSetInteger(0, CC_LABEL_NAME, OBJPROP_BACK,       false);
    ObjectSetInteger(0, CC_LABEL_NAME, OBJPROP_HIDDEN,     false);
-   ObjectSetInteger(0, CC_LABEL_NAME, OBJPROP_COLOR,      InpTextColor);
+   ObjectSetInteger(0, CC_LABEL_NAME, OBJPROP_COLOR,      (color)InpTextColor);
    ObjectSetInteger(0, CC_LABEL_NAME, OBJPROP_FONTSIZE,   (long)InpFontSize);
    ObjectSetString(0, CC_LABEL_NAME, OBJPROP_FONT,        CC_FONT_NAME);
   }

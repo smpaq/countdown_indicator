@@ -43,10 +43,15 @@ The minor unit is always two digits; the major unit is not padded. There is no p
 | Input | Default | Values |
 |---|---|---|
 | **Font size** | `Medium` | `Small` (8 pt), `Medium` (10 pt), `Large` (14 pt), `XL` (18 pt) |
-| **Text color** | `clrSilver` | Any MT5 color |
+| **Text color** | `Black` | `Black`, `White`, `Silver`, `Gray`, `Dark Gray`, `Red`, `Green`, `Blue`, `Orange`, `Yellow`, `Maroon`, `Navy`, `Teal`, `Purple`, `Magenta` |
 
 Both inputs take effect when the indicator is (re)initialized, which MT5 performs when you apply
 changed inputs.
+
+Both inputs are plain drop-down lists on the **Inputs** tab: open the indicator's properties with
+**Ctrl+I**, twice-click `CountDownIndicator` (or right-click it and choose **Properties**), then pick
+a value. The **Colors** tab does not control this label: it only lists plot colors, and this
+indicator has no plots.
 
 ### Behavior and caveats
 

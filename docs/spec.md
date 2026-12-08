@@ -147,10 +147,12 @@ Reference cases:
 | Input | Type | Default | Values |
 |---|---|---|---|
 | Font size | `enum` | `Medium` | `Small` = 8 pt, `Medium` = 10 pt, `Large` = 14 pt, `XL` = 18 pt |
-| Text color | `color` | `clrSilver` | Any MT5 color |
+| Text color | `enum` | `Black` | `Black`, `White`, `Silver`, `Gray`, `Dark Gray`, `Red`, `Green`, `Blue`, `Orange`, `Yellow`, `Maroon`, `Navy`, `Teal`, `Purple`, `Magenta` |
 
 - Only these two inputs. No corner, offset, font, prefix, alert, or timeframe inputs.
 - Input labels should be human-readable (`"Font size"`, `"Text color"`).
+- Both inputs use drop-down lists so they stay editable in every environment; a native `color`
+  input opens an external palette dialog that may not be available.
 
 ### FR-8 — Lifecycle
 
